@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play & Earn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f2f7ff;color:#102a56}
+header{background:linear-gradient(135deg,#0757c9,#1687f8);color:white;padding:24px 18px 28px;border-radius:0 0 25px 25px}
+h1{margin:0;font-size:25px}header p{margin:7px 0 0;color:#dcecff}.balance{background:white;color:#0757c9;margin-top:18px;padding:15px;border-radius:16px;box-shadow:0 5px 18px #002b651c}
+.balance strong{font-size:28px}.wrap{padding:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;border-radius:16px;padding:17px 12px;box-shadow:0 4px 15px #163e7010;text-align:center}
+.card .emoji{font-size:28px}.card b{display:block;margin:8px 0 4px}.muted{font-size:12px;color:#71829b}
+button{border:0;border-radius:11px;background:#0865d8;color:white;padding:11px 14px;font-weight:bold;margin-top:9px;width:100%}
+section{background:white;border-radius:16px;padding:16px;margin-top:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+input{width:100%;padding:12px;border:1px solid #cbd9ed;border-radius:10px;margin:7px 0}
+.small{font-size:12px;color:#687b95;line-height:1.5}.nav{display:flex;gap:8px;margin:14px 0}.nav button{margin:0;padding:10px 4px;font-size:12px}
+.hidden{display:none}.pill{background:#e6f1ff;color:#0757c9;padding:5px 9px;border-radius:20px;font-size:12px}
+</style></head><body>
+<header><h1>🎮 Play & Earn</h1><p>खेलें • सीखें • Coins कमाएँ</p>
+<div class="balance"><div class="row"><span>आपका Coin Balance</span><span class="pill">DEMO</span></div><strong id="coins">100</strong> Coins <div class="muted">1000 Coins = ₹50</div></div></header>
+<div class="wrap">
+<div class="nav"><button onclick="show('games')">Games</button><button onclick="show('wallet')">Wallet</button><button onclick="show('profile')">Profile</button></div>
+<div id="games"><h3>आज के Games</h3><div class="grid">
+<div class="card"><div class="emoji">🎡</div><b>Spin Wheel</b><div class="muted">Daily spin demo</div><button onclick="earn(10,'Spin Wheel')">Spin +10</button></div>
+<div class="card"><div class="emoji">🧠</div><b>Quiz Game</b><div class="muted">भारत की राजधानी?</div><button onclick="quiz()">Answer +15</button></div>
+<div class="card"><div class="emoji">🎟️</div><b>Lucky Scratch</b><div class="muted">Scratch reward demo</div><button onclick="earn(5,'Lucky Scratch')">Scratch +5</button></div>
+<div class="card"><div class="emoji">🏆</div><b>Daily Challenge</b><div class="muted">Complete today's task</div><button onclick="earn(20,'Daily Challenge')">Claim +20</button></div>
+</div></div>
+<div id="wallet" class="hidden"><section><h3>💳 आपका Wallet</h3><p><b id="walletCoins">100</b> Coins</p><p class="small">Conversion: 1000 Coins = ₹50<br>Minimum withdrawal: ₹50 (1000 Coins)</p><input id="upi" placeholder="अपना UPI ID डालें (demo)"><button onclick="withdraw()">Withdrawal Request</button><p id="withdrawMsg" class="small"></p></section><section><h3>Transaction History</h3><div id="history" class="small">अभी कोई transaction नहीं है।</div></section></div>
+<div id="profile" class="hidden"><section><h3>👤 Profile / Referral</h3><input placeholder="आपका नाम (demo)"><p class="small">आपका Referral Code: <b>PLAY100</b></p><button onclick="copyCode()">Copy Referral Code</button><p id="copyMsg" class="small"></p></section><section><h3>Admin Demo</h3><p class="small">यह केवल लोकल डेमो है। Admin approval और user accounts अभी server से जुड़े नहीं हैं।</p></section></div>
+<section><b>⚠️ Demo Notice</b><p class="small">यह परीक्षण ऐप है। Coins केवल इसी डिवाइस पर demo के लिए हैं। कोई वास्तविक पैसा, UPI payment या withdrawal नहीं होता। असली सेवा शुरू करने से पहले सुरक्षित backend, fraud checks, KYC/tax और भारत के लागू नियमों की समीक्षा आवश्यक है।</p></section>
+</div>
+<script>
+let coins=100, history=[];
+function render(){document.getElementById('coins').textContent=coins;document.getElementById('walletCoins').textContent=coins;document.getElementById('history').innerHTML=history.length?history.slice().reverse().map(x=>'• '+x).join('<br>'):'अभी कोई transaction नहीं है।'}
+function earn(n,game){coins+=n;history.push(game+': +'+n+' coins');render();alert('Demo reward: +'+n+' coins');}
+function quiz(){if(confirm('क्या भारत की राजधानी नई दिल्ली है?'))earn(15,'Quiz');else alert('सही जवाब: नई दिल्ली');}
+function show(id){['games','wallet','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function withdraw(){let upi=document.getElementById('upi').value.trim();let msg=document.getElementById('withdrawMsg');if(!upi){msg.textContent='पहले UPI ID डालें।';return;}if(coins<1000){msg.textContent='Demo में भी withdrawal के लिए कम से कम 1000 coins चाहिए।';return;}msg.textContent='Demo request बनाई गई है। कोई payment नहीं भेजा गया।';history.push('Demo withdrawal request: '+upi);render();}
+function copyCode(){document.getElementById('copyMsg').textContent='Referral code: PLAY100';}
+render();
+</script></body></html>
